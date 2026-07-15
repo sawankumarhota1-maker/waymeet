@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { toast } from 'sonner';
-import { Building2, Users, CalendarDays, Monitor, Shield, Calendar, Plus, Pencil, Trash2, Search, SquarePlus, List, AlertCircle, X, Check, ShieldAlert } from 'lucide-react';
+import { Building2, Users, CalendarDays, Monitor, Shield, Calendar, Plus, Pencil, Trash2, Search, PlusSquare, List, AlertCircle, X, Check, ShieldAlert } from 'lucide-react';
 
 export function AdminPanel() {
   const { 
@@ -99,7 +99,7 @@ export function AdminPanel() {
             {[
               { id: 'rooms', label: 'Rooms', icon: Building2 },
               { id: 'employees', label: 'Employees', icon: Users },
-              { id: 'requests', label: 'Access Requests', icon: SquarePlus, badge: registrationRequests.length },
+              { id: 'requests', label: 'Access Requests', icon: PlusSquare, badge: registrationRequests.length },
               { id: 'bookings', label: 'Bookings', icon: CalendarDays },
               { id: 'facilities', label: 'Facilities', icon: Monitor },
               { id: 'permissions', label: 'Permissions', icon: Shield },
@@ -160,7 +160,7 @@ export function AdminPanel() {
                   </tr>
                 </thead>
                 <tbody>
-                  {rooms.map((r) => (
+                  {rooms.map((r: any) => (
                     <tr key={r.id} className="border-b last:border-0 hover:bg-gray-50/10">
                       <td className="px-4 py-3 font-semibold text-gray-800">{r.name}</td>
                       <td className="px-4 py-3 text-gray-600">{r.floor}</td>
@@ -290,7 +290,7 @@ export function AdminPanel() {
                     </tr>
                   </thead>
                   <tbody>
-                    {registrationRequests.map((r) => (
+                    {registrationRequests.map((r: any) => (
                       <tr key={r.id} className="border-b last:border-0 hover:bg-gray-50/10">
                         <td className="px-4 py-3 font-bold text-gray-900">{r.name}</td>
                         <td className="px-4 py-3 text-gray-600">{r.email}</td>
@@ -605,7 +605,7 @@ export function AdminPanel() {
                 type="submit"
                 className="w-full h-11 bg-[#e11d48] hover:bg-rose-700 text-white rounded-xl font-bold transition-all flex items-center justify-center gap-2 shadow cursor-pointer"
               >
-                <SquarePlus size={16} />
+                <PlusSquare size={16} />
                 <span>Create Profile</span>
               </button>
             </form>

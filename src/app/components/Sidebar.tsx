@@ -1,10 +1,10 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
-import { Building2, LayoutDashboard, Door, Calendar, CalendarDays, Bookmark, Bell, BarChart3, Settings, LogOut, MessageSquare } from 'lucide-react';
+import { Building2, LayoutDashboard, DoorClosed, Calendar, CalendarDays, Bookmark, Bell, BarChart3, Settings, LogOut, MessageSquare } from 'lucide-react';
 
 const MENU_ITEMS = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/rooms', label: 'Meeting Rooms', icon: Door },
+  { href: '/rooms', label: 'Meeting Rooms', icon: DoorClosed },
   { href: '/company-schedule', label: 'Company Schedule', icon: CalendarDays },
   { href: '/tweets', label: 'NALCO Tweets', icon: MessageSquare },
   { href: '/my-bookings', label: 'My Bookings', icon: Bookmark },

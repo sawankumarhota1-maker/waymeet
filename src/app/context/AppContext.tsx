@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState } from 'react';
+import { ROOMS } from '../data/mockData';
 
 export interface Booking {
   id: string;
@@ -18,6 +19,7 @@ export interface Booking {
   recordingUrl?: string | null;
   attendanceReport?: { name: string; duration: string; joinedAs: 'in-person' | 'virtual' }[];
   meetingNotes?: string;
+  purpose?: string;
 }
 
 export interface Notification {
@@ -82,7 +84,10 @@ export interface Tweet {
 }
 
 interface AppContextType {
+  registerUser?: any;
   bookings: Booking[];
+  rooms: any[];
+  setRooms: React.Dispatch<React.SetStateAction<any[]>>;
   notifications: Notification[];
   addBooking: (booking: Booking) => void;
   cancelBooking: (id: string) => void;
@@ -119,6 +124,7 @@ interface AppContextType {
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
+  const [rooms, setRooms] = useState<any[]>(ROOMS);
   const [bookings, setBookings] = useState<Booking[]>([
     {
       id: 'B001',
@@ -787,6 +793,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   return (
     <AppContext.Provider
       value={{
+        rooms,
+        setRooms,
         bookings,
         notifications,
         addBooking,
